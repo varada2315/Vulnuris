@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum RecipientStatus {
+  pending
+  signed
+}
+
+model Document {
+  id            Int         @id @default(autoincrement())
+  fileUrl       String
+  subject       String      @default("")
+  message       String      @default("")
+  signed        Boolean     @default(false)
+  completed     Boolean     @default(false)
+  webcamHash    String?
+  signedFileUrl String?
+  createdAt     DateTime    @default(now())
+  recipients    Recipient[]
+}
+
+model Recipient {
+  id         Int             @id @default(autoincrement())
+  email      String
+  role       String
+  order      Int
+  expiresAt  DateTime
+  status     RecipientStatus @default(pending)
+  token      String          @unique
+  documentId Int
+  document   Document        @relation(fields: [documentId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,28 @@
+{
+  "name": "express-api-server",
+  "version": "1.0.0",
+  "description": "Basic Express server running on port 8000",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.5.0",
+    "cors": "^2.8.6",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.4.0",
+    "express": "^4.22.1",
+    "multer": "^1.4.5-lts.2",
+    "nodemailer": "^8.0.4",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "prisma": "^6.5.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
